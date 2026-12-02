@@ -1050,7 +1050,7 @@
    "Jon Bernthal"
   ],
   "plot": "Matt Murdock hat den Anzug abgelegt, Fisk ist Bürgermeister von New York — bis beide wieder werden, was sie sind.",
-  "note": "9 Episoden. Der Zustand der Straßen vor Doomsday.",
+  "note": "Staffel 1 (2025) und Staffel 2 (März bis Mai 2026) zeigen den Zustand der Straßen vor Doomsday; die dritte und letzte Staffel folgt im März 2027.",
   "uni": "mcu",
   "plot_en": "Matt Murdock, a blind lawyer with heightened abilities, is fighting for justice through his bustling law firm, while former mob boss Wilson Fisk pursues his own political endeavors in New York. When their past identities begin to emerge, both men find themselves on an inevitable collision course.",
   "plot_db": "Matt Murdock, ein blinder Anwalt mit besonderen Fähigkeiten, kämpft in seiner geschäftigen Anwaltskanzlei für Gerechtigkeit, während der ehemalige Mafiaboss Wilson Fisk seine eigenen politischen Ziele in New York verfolgt. Als ihre früheren Identitäten sich ihren Weg an die Oberfläche bahnen, befinden sich beide Männer unausweichlich auf Kollisionskurs."
@@ -1163,7 +1163,7 @@
  {
   "id": "wm",
   "t": "Wonder Man",
-  "y": "2025/26",
+  "y": "2026",
   "ph": 6,
   "chrono": 54,
   "type": "Serie",
@@ -1175,7 +1175,7 @@
    "Ben Kingsley"
   ],
   "plot": "Stuntman Simon Williams kämpft sich durch Hollywood — Marvels Satire aufs eigene Geschäft, mit Trevor Slattery.",
-  "note": "Randnotiz zur Saga.",
+  "note": "Randnotiz zur Saga — trotz 91 % bei den Kritikern im Juli 2026 nach einer Staffel abgesetzt.",
   "uni": "mcu",
   "plot_en": "Simon and Trevor, two actors at opposite ends of their careers, chase life-changing roles.",
   "plot_db": "Der aufstrebende Hollywood-Schauspieler Simon Williams kämpft darum, seine Karriere in Gang zu bringen. Bei einer zufälligen Begegnung mit Trevor Slattery, einem Schauspieler, dessen größte Rollen wohl schon hinter ihm liegen, erfährt Simon, dass der legendäre Regisseur Von Kovak eine Neuverfilmung des Superheldenfilms „Wonder Man“ plant. Die beiden Schauspieler, die sich an entgegengesetzten Enden ihrer Karriere befinden, streben verbissen nach Rollen in diesem Film, die ihr Leben verändern könnten, während das Publikum einen Blick hinter die Kulissen der Unterhaltungsindustrie werfen kann."
@@ -1197,7 +1197,7 @@
    "Jon Bernthal"
   ],
   "plot": "Peter, von aller Welt vergessen, baut sich ein neues Leben als Spider-Man aus der Nachbarschaft — bis Punisher und Hulk seine Straßen aufmischen.",
-  "note": "Seit HEUTE (31.07.2026) im Kino — der letzte Kinofilm vor Doomsday.",
+  "note": "Der letzte Kinofilm vor Doomsday — und mit 2,52 Mrd. Dollar der erfolgreichste Spider-Man-Film aller Zeiten. Peters Neuanfang ist die Ausgangslage, aus der er in die Avengers-Filme geht.",
   "uni": "mcu",
   "plot_en": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
   "plot_db": "Vier Jahre sind seit den Ereignissen von „No Way Home“ vergangen. Peter ist nun erwachsen und lebt für sich allein, nachdem er sich freiwillig aus dem Leben und den Erinnerungen derer, die er liebt, ausgelöscht hat. Er bekämpft Verbrechen in einem New York, das ihn und seinen Namen nicht mehr kennt, und widmet sich ganz dem Schutz seiner Stadt: Spider-Man in Vollzeit. Doch mit den steigenden Anforderungen löst der Druck eine überraschende körperliche Veränderung aus, die seine Existenz bedroht – gerade als eine seltsame neue Art von Verbrechen eine der mächtigsten Bedrohungen hervorbringt, denen er je gegenüberstand."
@@ -1214,10 +1214,10 @@
   "dir": "Showrunner: Terry Matalas",
   "cast": [
    "Paul Bettany",
-   "James Spader (Ultron)"
+   "James Spader"
   ],
   "plot": "White Vision sucht nach Erinnerung und Identität — und trifft auf die Stimme seines Schöpfers: Ultron.",
-  "note": "Ab 14. Oktober 2026 auf Disney+ (8 Episoden) — die letzte Serie vor Doomsday; Visions Rückkehr könnte im Avengers-Konflikt zählen.",
+  "note": "Die letzte Serie vor Doomsday (8 Episoden, 13. Oktober bis 10. November 2026). Schließt die Trilogie aus WandaVision und Agatha All Along ab; Visions Rückkehr könnte im Avengers-Konflikt zählen.",
   "uni": "mcu",
   "plot_en": "After the events of WandaVision, White Vision struggles to connect with the memories given to him as he lacks the emotions or feelings associated with them."
  },
@@ -1229,14 +1229,17 @@
   "chrono": 59,
   "type": "Film",
   "prio": "future",
-  "min": 0,
+  "min": 150,
   "dir": "Anthony & Joe Russo",
   "cast": [
    "Robert Downey Jr.",
-   "und 30+ weitere — siehe Cast-Sektion"
+   "Chris Evans",
+   "Chris Hemsworth",
+   "Pedro Pascal",
+   "und 30 weitere — siehe Cast-Sektion"
   ],
-  "plot": "Doctor Doom tritt aus dem Schatten des Multiversums — Avengers, New Avengers, Fantastic Four und die originalen X-Men kollidieren im größten Ensemble der MCU-Geschichte.",
-  "note": "Das Ziel dieser Timeline. Kinostart: 18.12.2026 (DE vsl. 16.12.).",
+  "plot": "Vierzehn Monate nach Thunderbolts* kollabiert das Multiversum: Avengers, Wakandaner und New Avengers, die Fantastic Four von Erde-828 und die originalen X-Men müssen sich gemeinsam Doctor Doom stellen — im größten Ensemble der MCU-Geschichte.",
+  "note": "Das Ziel dieser Timeline. Weltpremiere am 14.12.2026 in Los Angeles, Kinostart Deutschland 16.12., USA 18.12. — Laufzeit 150 Minuten.",
   "uni": "mcu",
   "plot_en": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
   "plot_db": "Geliebte Helden aus drei unterschiedlichen Universen befinden sich auf einem tödlichen Kollisionskurs und sehen sich einer existenziellen Bedrohung gegenüber, wie sie sie noch nie zuvor erlebt haben."
@@ -1257,7 +1260,7 @@
    "u. v. m."
   ],
   "plot": "Das Finale der Multiverse Saga. Wenn die Comics die Richtung vorgeben: Battleworld, God Emperor Doom — und danach ein neu geordnetes Marvel-Universum.",
-  "note": "Kinostart: 17.12.2027. Sobald der Fokus wechselt, wird dieser Hub dafür erweitert.",
+  "note": "Kinostart: 17.12.2027. Drehstart laut Berichten Anfang 2027. Sobald Doomsday gelaufen ist, wird dieser Hub dafür erweitert.",
   "uni": "mcu",
   "plot_en": "An upcoming film in Phase Six of the Marvel Cinematic Universe (MCU) and the finale of The Multiverse Saga."
  },

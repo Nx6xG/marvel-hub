@@ -106,7 +106,8 @@
    "cap1",
    "cap2",
    "cw",
-   "eg"
+   "eg",
+   "doomsday"
   ],
   "u": "mcu"
  },
@@ -1626,7 +1627,8 @@
    ]
   ],
   "films": [
-   "hk"
+   "hk",
+   "doomsday"
   ],
   "u": "mcu"
  },
@@ -2325,7 +2327,8 @@
    "cap2",
    "eg",
    "wi",
-   "mom"
+   "mom",
+   "doomsday"
   ],
   "u": "mcu"
  },

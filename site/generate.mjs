@@ -10,6 +10,10 @@ const SITE_NAME = "Sanctum"; // Wortmarke: Sanc·tum — nach Domain-Wechsel anp
 const OUT = "public";
 const LANGS = ["de", "en"];
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// Stand-Angaben (Footer, „Wo schauen") folgen dem Build-Datum statt von Hand gepflegt zu werden
+const [BUILD_Y, BUILD_M] = BUILD_DATE.split("-");
+const MONTH_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"][+BUILD_M - 1];
+const MONTH_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+BUILD_M - 1];
 
 const D = (n) => JSON.parse(readFileSync(`site/data/${n}.json`, "utf8"));
 const FILMS = D("films"), CHARS = D("chars"), TEAMS = D("teams"), ARTIFACTS = D("artifacts"),
@@ -50,14 +54,14 @@ const T = {
     plot: "Worum es geht", note_lbl: "Sanctum-Einordnung", cast: "Besetzung", cast_more: "Weitere Besetzung", figures: "Wichtige Figuren", trivia: "Trivia & Hintergrund",
     pc: "Post-Credit-Szenen", pc_none: "Keine (nennenswerte) Post-Credit-Szene verzeichnet.", pc_to: "Führt zu:",
     cameo: "🥸 Stan-Lee-Cameo", doom_note: "Bedeutung für Doomsday", to_event: "Zum Doomsday-Event-Hub →",
-    where: "Wo schauen", asof: "Stand 08/2026", back: "← Zurück", phase: "Phase",
+    where: "Wo schauen", asof: `Stand ${BUILD_M}/${BUILD_Y}`, back: "← Zurück", phase: "Phase",
     powers: "Kräfte", played_lbl: "Gespielt von", who: "Wer ist das?", teams_lbl: "Teams", net: "Das Beziehungs-Netz", net_detail: "Im Detail",
     net_none: "Einzelgänger — (noch) keine kartierten Verbindungen.", seen_in: "Zu sehen in", first: "Erster Auftritt",
     played: "gespielt von", variants: "Varianten & Doppelgänger",
     legend: ["Verbündete", "Feinde", "Familie & Liebe", "Es ist kompliziert"],
     story: "Die Geschichte", members: "Mitglieder", status: "Status", stations: "Stationen", stones: "Die sechs Steine",
     path_lbl: "Der Pfad", steps: "Stationen", unknown: "Unbekannt",
-    footer1: "Fan-Projekt, kein offizielles Marvel-Angebot · Stand: August 2026.",
+    footer1: `Fan-Projekt, kein offizielles Marvel-Angebot · Stand: ${MONTH_DE} ${BUILD_Y}.`,
     footer2: 'Filmdaten & Bilder: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> (diese Seite wird von TMDB weder unterstützt noch zertifiziert) · Streaming-Verfügbarkeiten via JustWatch · Charakterbilder: Wikipedia (Fair Use) · Scores: RT/IMDb, gerundet. Fortschritt & Einstellungen bleiben lokal.',
     ad: "Anzeige", nothing: "Nichts gefunden.", all: "Alle", only_series: "Nur Serien", classics: "Klassiker", tv_era: "TV-Ära",
   },
@@ -65,7 +69,7 @@ const T = {
     langName: "English", other: "Deutsch", tagline: "The Marvel fan archive of every universe",
     nav: { home: "Home", films: "Films & Shows", chars: "Characters", teams: "Teams & orgs", multi: "Multiverse", arts: "Artifacts", paths: "Storylines", records: "Records", chron: "Timeline", threads: "Loose Ends", lex: "Lexicon", faq: "FAQ", db: "Database", know: "Knowledge", games: "Games", tier: "Tier list", quotes: "Quotes", roadmap: "Roadmap", grave: "The Graveyard", actors: "Actors", places: "Places & worlds", peoples: "Peoples & species", event: "★ Doomsday" },
     spoiler_off: "Spoilers: off", search_ph: "Search …",
-    home_sub: "From Iron Man to Doomsday: films, shows, characters and all the lore — across every Marvel universe. (Article texts are German-first for now.)",
+    home_sub: "From Iron Man to Doomsday: films, shows, characters and all the lore — across every Marvel universe.",
     home_desc: "Sanctum: the fan wiki covering every Marvel movie universe — MCU, X-Men, Sony, classics and the TV era. With Doomsday countdown, watchlist, characters, teams and lore.",
     days: "Days", radar_last: "Recently released", radar_now: "● In theaters now", radar_next: "Up next",
     event_k: "· The Event ·", event_cta: "Enter the Event Hub ➤", news: "News", dive: "Dive in",
@@ -73,14 +77,14 @@ const T = {
     plot: "The story", note_lbl: "Sanctum notes", cast: "Cast", cast_more: "More cast", figures: "Key characters", trivia: "Trivia & background",
     pc: "Post-credit scenes", pc_none: "No (notable) post-credit scene on record.", pc_to: "Leads to:",
     cameo: "🥸 Stan Lee cameo", doom_note: "Why it matters for Doomsday", to_event: "To the Doomsday event hub →",
-    where: "Where to watch", asof: "as of 08/2026", back: "← Back", phase: "Phase",
+    where: "Where to watch", asof: `as of ${BUILD_M}/${BUILD_Y}`, back: "← Back", phase: "Phase",
     powers: "Powers", played_lbl: "Played by", who: "Who is this?", teams_lbl: "Teams", net: "The relationship web", net_detail: "In detail",
     net_none: "A loner — no mapped connections (yet).", seen_in: "Appears in", first: "First appearance",
     played: "played by", variants: "Variants & doppelgangers",
     legend: ["Allies", "Enemies", "Family & love", "It's complicated"],
     story: "The story", members: "Members", status: "Status", stations: "Milestones", stones: "The six stones",
     path_lbl: "The path", steps: "steps", unknown: "Unknown",
-    footer1: "Fan project, not an official Marvel product · Updated: August 2026.",
+    footer1: `Fan project, not an official Marvel product · Updated: ${MONTH_EN} ${BUILD_Y}.`,
     footer2: 'Film data & images: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> (this site is not endorsed or certified by TMDB) · streaming availability via JustWatch · character images: Wikipedia (fair use) · scores: RT/IMDb, rounded. Progress & settings stay local.',
     ad: "Ad", nothing: "Nothing found.", all: "All", only_series: "Series only", classics: "Classics", tv_era: "TV era",
   },
@@ -294,7 +298,7 @@ ${(() => {
   </div>
   <button class="nav-burger" id="navBurger" aria-expanded="false" aria-label="Menü">☰</button>
 </div></nav>
-${dataPage !== "event" && dataPage !== "home" ? `<a class="promo" href="${prefix}/event/">★ <b>Avengers: Doomsday</b><span class="promo-x">${lang === "de" ? "Erfahre alles zum kommenden Film" : "Everything about the upcoming film"}</span><span class="promo-cd"><span id="promoCd">…</span> ${lang === "de" ? "Tage" : "days"}</span><span class="promo-arr">➤</span></a>` : ""}
+${dataPage !== "event" && dataPage !== "home" ? `<a class="promo" href="${prefix}/event/">★ <b>Avengers: Doomsday</b><span class="promo-x" id="promoX">${lang === "de" ? "Erfahre alles zum kommenden Film" : "Everything about the upcoming film"}</span><span class="promo-cd" id="promoCdWrap"><span id="promoCd">…</span> ${lang === "de" ? "Tage" : "days"}</span><span class="promo-arr">➤</span></a>` : ""}
 ${crumbs && crumbs.length ? `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="${prefix}/">${L.nav.home}</a>${crumbs.map(([n, u]) => u ? ` › <a href="${prefix}${u}">${n}</a>` : ` › <span>${n}</span>`).join("")}</nav></div>` : ""}
 ${body}
 <footer>
@@ -352,7 +356,7 @@ function filmBody(f, lang) {
         ? d.prov.s.map((n) => `${EXTRA.providers[n] ? `<img class="prov-logo" src="/img/pr/${EXTRA.providers[n]}.png" alt="">` : ""}<b>${esc(n)}</b>`).join(" · ") + (d.prov.r.length ? ` · ${lang === "de" ? "Leihe" : "Rent"}: ${esc(d.prov.r.slice(0, 2).join(", "))}` : "")
         : `<b>${esc(stream)}</b> · ${L.asof}`}</div>
       ${(sc || d.vote) ? `<div class="scores">` +
-        (sc ? `<div class="score ${scoreCls(sc[0], 60, 40)}"><div class="sv">${sc[0]} %</div><div class="sk">Rotten Tomatoes</div></div><div class="score ${scoreCls(sc[1], 7, 5.5)}"><div class="sv">${sc[1].toFixed(1)}</div><div class="sk">IMDb / 10</div></div>` : "") +
+        (sc ? `<div class="score ${scoreCls(sc[0], 60, 40)}"><div class="sv">${sc[0]} %</div><div class="sk">Rotten Tomatoes</div></div>` + (sc[1] != null ? `<div class="score ${scoreCls(sc[1], 7, 5.5)}"><div class="sv">${sc[1].toFixed(1)}</div><div class="sk">IMDb / 10</div></div>` : "") : "") +
         (d.vote ? `<div class="score ${scoreCls(d.vote[0], 7, 5.5)}"><div class="sv">${d.vote[0].toFixed(1)}</div><div class="sk">TMDB · ${d.vote[1].toLocaleString(lang === "de" ? "de-DE" : "en-US")} ${lang === "de" ? "Stimmen" : "votes"}</div></div>` : "") + `</div>` : ""}
       <div class="ext-links">
         <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(wt.replace(/ /g, "_"))}" target="_blank" rel="noopener">Wikipedia</a>
@@ -690,7 +694,7 @@ function recordsBody(lang) {
     <div class="rec-rank">${i + 1}</div>${existsSync(`public/img/p/${f.id}.jpg`) ? `<img src="/img/p/${f.id}.jpg" alt="" loading="lazy">` : "<span></span>"}
     <div class="rec-main"><div class="rec-t">${esc(f.t)}</div><div class="rec-s">${f.y} · ${uniL(f.uni, lang)}</div></div>
     <div class="rec-bar"><div style="width:${SCORES[f.id][0]}%"></div></div><div class="rec-val">${val}</div></a>`;
-  const gap = scored.slice().sort((a, b) => Math.abs(SCORES[b.id][1] * 10 - SCORES[b.id][0]) - Math.abs(SCORES[a.id][1] * 10 - SCORES[a.id][0])).slice(0, 6);
+  const gap = scored.filter((f) => SCORES[f.id][1] != null).sort((a, b) => Math.abs(SCORES[b.id][1] * 10 - SCORES[b.id][0]) - Math.abs(SCORES[a.id][1] * 10 - SCORES[a.id][0])).slice(0, 6);
   const filmsOnly = FILMS.filter((f) => f.type === "Film" && f.min);
   const longest = filmsOnly.slice().sort((a, b) => b.min - a.min)[0];
   const shortest = filmsOnly.slice().sort((a, b) => a.min - b.min)[0];
@@ -698,25 +702,29 @@ function recordsBody(lang) {
     `Längster Film: <b>${esc(longest.t)}</b> (${fmtMin(longest.min)}) — kürzester: <b>${esc(shortest.t)}</b> (${fmtMin(shortest.min)}).`,
     "<b>Avengers: Endgame</b> spielte 2,799 Mrd. Dollar ein und war zeitweise der erfolgreichste Film aller Zeiten.",
     "<b>Deadpool & Wolverine</b> ist mit 1,34 Mrd. der erfolgreichste R-Rated-Film der Geschichte.",
-    "<b>No Way Home</b> (1,9 Mrd.) ist der erfolgreichste Spider-Man-Film — und der größte Pandemie-Kinostart.",
+    "<b>Spider-Man: Brand New Day</b> (2,52 Mrd.) ist der erfolgreichste Spider-Man-Film — und erst der dritte Film überhaupt, der die 2,5-Milliarden-Marke geknackt hat.",
+    "<b>No Way Home</b> (1,9 Mrd.) bleibt der größte Kinostart der Pandemie-Jahre.",
     "<b>Morbius</b> ist der einzige Film, der zweimal floppte: Sony brachte ihn wegen der Memes erneut ins Kino.",
     "<b>Iron Man</b> wurde mit verpfändeten Figurenrechten finanziert — wäre er gefloppt, gäbe es dieses Wiki nicht.",
     "<b>Guardians Vol. 2</b> hält mit <b>5 Post-Credit-Szenen</b> den Abspann-Rekord.",
     "<b>X-Men '97</b> und <b>Ms. Marvel</b> (je 98 %) schlagen jeden Kinofilm.",
     "<b>Secret Invasion</b> kostete ~212 Mio. Dollar für 6 Episoden — bei 53 % RT.",
-    "<b>Loki</b> ist die einzige MCU-Serie, die je eine zweite Staffel bekam.",
+    "<b>Loki</b> war die erste Live-Action-Serie der Marvel Studios mit zweiter Staffel — inzwischen hat <b>Daredevil: Born Again</b> nachgezogen und bekommt 2027 sogar eine dritte.",
+    "<b>Wonder Man</b> wurde im Juli 2026 trotz 91 % bei den Kritikern abgesetzt — vier Monate nach der Verlängerung.",
     "<b>Howard the Duck</b> (1986) war der allererste Marvel-Kinofilm. Produziert von George Lucas. 13 %.",
   ] : [
     `Longest film: <b>${esc(longest.t)}</b> (${fmtMin(longest.min)}) — shortest: <b>${esc(shortest.t)}</b> (${fmtMin(shortest.min)}).`,
     "<b>Avengers: Endgame</b> grossed $2.799 billion and was, for a time, the most successful film of all time.",
     "<b>Deadpool & Wolverine</b> is the most successful R-rated film in history at $1.34 billion.",
-    "<b>No Way Home</b> ($1.9 billion) is the most successful Spider-Man film — and the biggest pandemic-era opening.",
+    "<b>Spider-Man: Brand New Day</b> ($2.52 billion) is the most successful Spider-Man film — and only the third film ever to pass $2.5 billion.",
+    "<b>No Way Home</b> ($1.9 billion) remains the biggest opening of the pandemic years.",
     "<b>Morbius</b> is the only film that flopped twice: Sony re-released it because of the memes.",
     "<b>Iron Man</b> was financed with mortgaged character rights — had it flopped, this wiki would not exist.",
     "<b>Guardians Vol. 2</b> holds the credits record with <b>5 post-credit scenes</b>.",
     "<b>X-Men '97</b> and <b>Ms. Marvel</b> (98% each) beat every theatrical film.",
     "<b>Secret Invasion</b> cost ~$212 million for 6 episodes — at 53% RT.",
-    "<b>Loki</b> is the only MCU series that ever got a second season.",
+    "<b>Loki</b> was the first Marvel Studios live-action series to get a second season — <b>Daredevil: Born Again</b> has since followed and even gets a third in 2027.",
+    "<b>Wonder Man</b> was canceled in July 2026 despite 91% with critics — four months after its renewal.",
     "<b>Howard the Duck</b> (1986) was the very first Marvel theatrical film. Produced by George Lucas. 13%.",
   ];
   /* Das Franchise in Zahlen: SVG-Charts aus den DB-Daten, zur Build-Zeit gerendert */
@@ -825,7 +833,7 @@ function roadHtml(lang) {
       ${EXTRA.films[f.id] && EXTRA.films[f.id].logo ? `<img class="s-logo" src="/img/l/${f.id}.png" alt="${esc(f.t)}" loading="lazy">` : `<div class="s-title">${esc(f.t)}</div>`}<div class="s-year"><span class="prio-dot pd-${f.prio}"></span>${f.y}</div>
     </div>`;
   });
-  html += `<div class="finale"><div class="f-tag">18. Dezember 2026</div><div class="f-title metal">Every Story leads to Doom</div></div>`;
+  html += `<div class="finale"><div class="f-tag">${lang === "en" ? "December 18, 2026" : "16. Dezember 2026"}</div><div class="f-title metal">Every Story leads to Doom</div></div>`;
   return html;
 }
 function ewlHtml(lang) {
@@ -847,16 +855,17 @@ function eventBody(lang) {
   const trailer = `<section class="wrap" id="ev-trailer" style="padding-top:40px">
     <div class="trailer-card ev-trailer-card" data-yt="${TRAILERS.doomsday || ""}" role="button" tabindex="0" aria-label="Trailer">
       <img src="/img/b/doomsday.jpg" alt="" aria-hidden="true" loading="lazy">
-      <div class="tc-overlay"><div class="tc-play">▶</div><div class="tc-t">${de ? "Der erste Trailer" : "The first trailer"}</div><div class="tc-s">${de ? "veröffentlicht am 20. Juli 2026 · Klick lädt YouTube" : "released July 20, 2026 · click loads YouTube"}</div></div>
+      <div class="tc-overlay"><div class="tc-play">▶</div><div class="tc-t">${de ? "Der finale Trailer" : "The final trailer"}</div><div class="tc-s">${de ? "veröffentlicht am 23. November 2026 · Klick lädt YouTube" : "released November 23, 2026 · click loads YouTube"}</div></div>
     </div>
   </section>`;
   const ENSEMBLE = [
     [de ? "Latveria" : "Latveria", [["Robert Downey Jr.", "Victor von Doom / Doctor Doom"]]],
-    [de ? "Avengers & Verbündete" : "Avengers & allies", [["Chris Hemsworth", "Thor"], ["Anthony Mackie", "Captain America"], ["Tom Hiddleston", "Loki"], ["Paul Rudd", "Ant-Man"], ["Letitia Wright", "Shuri"], ["Winston Duke", "M'Baku"], ["Simu Liu", "Shang-Chi"], ["Danny Ramirez", "Falcon"], ["Kathryn Newton", "Cassie Lang"], ["Tenoch Huerta Mejía", "Namor"], ["Chris Evans", de ? "Rolle geheim" : "role secret"]]],
+    [de ? "Avengers & Verbündete" : "Avengers & allies", [["Chris Evans", "Steve Rogers"], ["Hayley Atwell", "Peggy Carter"], ["Chris Hemsworth", "Thor"], ["Anthony Mackie", "Captain America"], ["Tom Hiddleston", "Loki"], ["Paul Rudd", "Ant-Man"], ["Simu Liu", "Shang-Chi"], ["Danny Ramirez", "Falcon"], ["Kathryn Newton", "Cassie Lang"], ["Hailee Steinfeld", "Kate Bishop"]]],
+    [de ? "Wakanda & Talokan" : "Wakanda & Talokan", [["Letitia Wright", "Shuri"], ["Winston Duke", "M'Baku"], ["Tenoch Huerta Mejía", "Namor"], ["Mabel Cadena", "Namora"], ["Alex Livinalli", "Attuma"]]],
     ["New Avengers", [["Florence Pugh", "Yelena Belova"], ["Sebastian Stan", "Bucky Barnes"], ["David Harbour", "Red Guardian"], ["Wyatt Russell", "U.S. Agent"], ["Hannah John-Kamen", "Ghost"], ["Lewis Pullman", "Sentry"]]],
     ["Fantastic Four", [["Pedro Pascal", "Mister Fantastic"], ["Vanessa Kirby", "Invisible Woman"], ["Joseph Quinn", "Human Torch"], ["Ebon Moss-Bachrach", "The Thing"]]],
     ["X-Men", [["Patrick Stewart", "Professor X"], ["Ian McKellen", "Magneto"], ["Kelsey Grammer", "Beast"], ["James Marsden", "Cyclops"], ["Rebecca Romijn", "Mystique"], ["Alan Cumming", "Nightcrawler"], ["Channing Tatum", "Gambit"]]],
-    [de ? "Comic-Con-Enthüllungen" : "Comic-Con reveals", [["Ryan Gosling", "Ghost Rider", 1], ["David Jonsson", "Black Panther", 1]]],
+    [de ? "Comic-Con-Enthüllungen" : "Comic-Con reveals", [["Ryan Gosling", "Ghost Rider", 1], ["David Jonsson", "T'Challa II. / Black Panther", 1]]],
   ];
   const ensWall = `<div class="ens">` + ENSEMBLE.map(([fac, list]) =>
     `<div class="ens-group"><div class="ens-f">${fac}</div><div class="ens-row">` +
@@ -911,7 +920,7 @@ function eventBody(lang) {
     ${act("V", de ? "Das Archiv" : "The Archive", de ? "Jeder Begriff für den Kinosaal" : "Every term you need for the theater")}
     ${fragL("event-glos", lang)}
     <div class="ev-card ev-end"><div class="ev-card-bg"><img src="/img/g/doomsday-1.jpg" alt="" loading="lazy"></div>
-      <div class="ev-card-q metal">18. Dezember 2026</div>
+      <div class="ev-card-q metal">${de ? "16. Dezember 2026" : "December 18, 2026"}</div>
       <div class="ev-card-s">${de ? "Every Story leads to Doom — sei bereit." : "Every story leads to Doom — be ready."}</div>
       <a class="hd-cta" href="#event-top" style="margin-top:22px">${de ? "↑ Zurück zum Countdown" : "↑ Back to the countdown"}</a>
     </div>
@@ -960,7 +969,7 @@ function homeBody(lang) {
     <a class="home-doom" href="${prefix}/event/">
       <div class="hd-poster"><img src="/img/p/doomsday.jpg" alt="Avengers: Doomsday" fetchpriority="high"></div>
       <div class="hd-body">
-        <div class="hd-k">${de ? "Das Event · 18. Dezember 2026" : "The Event · December 18, 2026"}</div>
+        <div class="hd-k">${de ? "Das Event · ab 16. Dezember 2026 im Kino" : "The Event · in theaters December 18, 2026"}</div>
         <div class="hd-title metal">Avengers:<br>Doomsday</div>
         <div class="hd-cd"><span class="hd-cd-n metal" id="hubCd">···</span><span class="hd-cd-l">${L.days}</span><span class="hd-clock" id="hubClock"></span></div>
         <p class="hd-s">${de ? "Lore, fokussierte Watchlist, Theorien und die komplette Saga-Timeline — alles zum größten Marvel-Film seit Endgame." : "Lore, watchlist, theories and the full saga timeline."}</p>
@@ -1310,13 +1319,13 @@ for (const lang of LANGS) {
     <img class="rmx-hero-bg" src="/img/b/${id}.jpg" alt="" loading="lazy">
     <div class="rmx-hero-in">
       ${existsSync(`public/img/l/${id}.png`) ? `<img class="rmx-hero-logo" src="/img/l/${id}.png" alt="${esc(byId[id].t)}">` : `<div class="rmx-hero-t metal">${esc(byId[id].t)}</div>`}
-      <div class="rmx-hero-cd"><span class="rmx-hero-n metal" data-days-until="${dateIso}">···</span><span class="rmx-hero-l">${de ? "Tage" : "days"}</span></div>
+      <div class="rmx-hero-cd"><span class="rmx-hero-n metal" data-days-until="${dateIso}">···</span><span class="rmx-hero-l" data-out="${de ? "im Kino" : "in theaters"}">${de ? "Tage" : "days"}</span></div>
       <div class="rmx-hero-d">${dateTxt} · ${tag}</div>
     </div></a>`;
   const roadmapBody = `<main class="wrap" style="padding:50px 22px 60px;max-width:960px">
   ${secHead(de ? "Was als Nächstes kommt" : "What comes next", de ? "Die Roadmap" : "The Roadmap", de ? "Zwei fixe Termine, ein Fahrplan dahinter — und die Gerüchteküche brodelt. Status-Ampel: ehrlich, nicht offiziell." : "Two locked dates, a schedule behind them — and the rumor mill is boiling. Status lights: honest, not official.")}
   <div class="rmx-heroes">
-    ${heroCard("doomsday", "2026-12-18", de ? "18. Dezember 2026" : "December 18, 2026", de ? "Der Anfang vom Ende" : "The beginning of the end")}
+    ${heroCard("doomsday", de ? "2026-12-16" : "2026-12-18", de ? "16. Dezember 2026" : "December 18, 2026", de ? "Der Anfang vom Ende" : "The beginning of the end")}
     ${heroCard("secretwars", "2027-12-17", de ? "17. Dezember 2027" : "December 17, 2027", de ? "Das Saga-Finale" : "The saga finale")}
   </div>
   <div class="rm-legend" style="margin-top:26px">${Object.values(RM_STATUS).map(([l, c]) => `<span><i class="rm-dot ${c}"></i> ${l}</span>`).join("")}</div>
@@ -1377,7 +1386,7 @@ const FAQ_DE = [
   ["Was bedeutet Erde-616?", `Die offizielle Nummer des Haupt-MCU-Universums (vergeben in Multiverse of Madness). Comic-Puristen meinen mit 616 allerdings die Haupt-Comicwelt — der Nerd-Streit dazu ist selbst schon Folklore. Alle Erde-Nummern: <a href="/multiversum/">Multiversum</a>.`],
   ["Wo kann ich die Filme streamen?", `Auf jeder Filmseite steht die aktuelle Verfügbarkeit für Deutschland (Abo und Leihe), live gespeist aus TMDB/JustWatch-Daten. Kurzfassung: MCU und X-Men fast komplett auf Disney+, die Sony-Spider-Man-Ecke wechselnd bei Netflix & Co.`],
   ["Warum spielt Robert Downey Jr. jetzt Doctor Doom?", `Nach der Trennung von Jonathan Majors brauchte die Saga 2023 einen neuen Endgegner — Marvel ersetzte Kang durch den größten Marvel-Schurken überhaupt und besetzte ihn mit dem Gesicht des MCU: „New mask, same task." Ob Doom eine Stark-Variante ist, ist DIE Theorie-Frage — mehr im <a href="/event/">Event-Hub</a>.`],
-  ["Wann kommen Avengers: Secret Wars und die neuen X-Men?", `Secret Wars beendet die Multiverse Saga am 17. Dezember 2027. Danach gilt ein Neustart der X-Men mit frischem Cast als sicherster offener Plan Hollywoods — vermutlich in einer durch Secret Wars neu geordneten Zeitlinie.`],
+  ["Wann kommen Avengers: Secret Wars und die neuen X-Men?", `Secret Wars beendet die Multiverse Saga am 17. Dezember 2027. Der X-Men-Neustart folgt am 5. Mai 2028 als Auftakt von Phase 7 — Regie Jake Schreier, mit Sadie Sink als Jean Grey, Kit Connor als Cyclops und Adam Driver als Mister Sinister. Alle Termine stehen auf der <a href="/roadmap/">Roadmap</a>.`],
   ["Ist Deadpool jetzt im MCU?", `Ja — über die TVA: Deadpool & Wolverine verdrahtete das alte Fox-Universum (Erde-10005) offiziell mit dem MCU-Multiversum. Wade nennt sich seitdem „Marvel Jesus" und niemand kann es ihm verbieten.`],
   ["Wer ist der stärkste Charakter im Marvel-Kino?", `Ehrliche Antwort: Es gibt kein offizielles Ranking, und Drehbücher schlagen Kräftetabellen. Die üblichen Verdächtigen: Wanda (Chaosmagie), Sentry (tausend explodierende Sonnen), Captain Marvel, der Phoenix — und ab Dezember vermutlich Doom. Messbares gibt es bei den <a href="/rekorde/">Rekorden</a>.`],
 ];
@@ -1391,7 +1400,7 @@ const FAQ_EN = [
   ["What does Earth-616 mean?", `The official number of the main MCU universe (assigned in Multiverse of Madness). Comic purists, however, mean the main comics world by 616 — the nerd dispute about it is folklore in its own right. All Earth numbers: <a href="/en/multiversum/">multiverse</a>.`],
   ["Where can I stream the films?", `Every film page shows current availability for Germany (subscription and rental), fed live from TMDB/JustWatch data. Short version: MCU and X-Men almost completely on Disney+, the Sony Spider-Man corner rotating on Netflix & co.`],
   ["Why is Robert Downey Jr. playing Doctor Doom now?", `After parting ways with Jonathan Majors, the saga needed a new final boss in 2023 — Marvel replaced Kang with the greatest Marvel villain of all and cast him with the face of the MCU: "New mask, same task." Whether Doom is a Stark variant is THE theory question — more in the <a href="/en/event/">event hub</a>.`],
-  ["When are Avengers: Secret Wars and the new X-Men coming?", `Secret Wars ends the Multiverse Saga on December 17, 2027. After that, an X-Men reboot with a fresh cast is considered Hollywood's safest open plan — presumably in a timeline reordered by Secret Wars.`],
+  ["When are Avengers: Secret Wars and the new X-Men coming?", `Secret Wars ends the Multiverse Saga on December 17, 2027. The X-Men reboot follows on May 5, 2028 as the opener of Phase 7 — directed by Jake Schreier, with Sadie Sink as Jean Grey, Kit Connor as Cyclops and Adam Driver as Mister Sinister. Every date is on the <a href="/en/roadmap/">roadmap</a>.`],
   ["Is Deadpool in the MCU now?", `Yes — via the TVA: Deadpool & Wolverine officially wired the old Fox universe (Earth-10005) into the MCU multiverse. Wade has called himself "Marvel Jesus" ever since, and nobody can stop him.`],
   ["Who is the strongest character in Marvel cinema?", `Honest answer: there is no official ranking, and scripts beat power charts. The usual suspects: Wanda (chaos magic), Sentry (a thousand exploding suns), Captain Marvel, the Phoenix — and from December on, presumably Doom. For measurable things, see the <a href="/en/rekorde/">records</a>.`],
 ];

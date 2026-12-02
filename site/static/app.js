@@ -27,22 +27,46 @@
   applySp();
 
   /* ---------- Countdown ---------- */
-  var tDoom = new Date("2026-12-16T00:00:00").getTime();
+  // Kinostart: Deutschland 16.12., USA 18.12. — die englische Ausgabe zählt auf den US-Start
+  var tDoom = new Date(EN ? "2026-12-18T00:00:00" : "2026-12-16T00:00:00").getTime();
   var tSW = new Date("2027-12-17T00:00:00").getTime();
   function put(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+  var doomState = "";
+  function setDoomState(diff) {
+    var st = diff <= 0 ? "out" : diff <= 7 * 864e5 ? "final" : "";
+    if (st === doomState) return;
+    doomState = st;
+    document.body.classList.toggle("doom-final", st === "final");
+    document.body.classList.toggle("doom-out", st === "out");
+    if (st !== "out") return;
+    // Der Film läuft: Zähler weichen überall einer „Jetzt im Kino"-Ansage
+    var nowTxt = EN ? "In theaters now" : "Jetzt im Kino";
+    var px = document.getElementById("promoX"), pc = document.getElementById("promoCdWrap");
+    if (px) px.textContent = EN ? "Lore, theories and the full saga for the film" : "Lore, Theorien und die ganze Saga zum Film";
+    if (pc) pc.textContent = nowTxt;
+    var seg = document.querySelector(".ev-hero .cd-seg");
+    if (seg && !seg.querySelector(".cd-now")) {
+      Array.prototype.forEach.call(seg.querySelectorAll(".cd-box"), function (bx) { bx.hidden = true; });
+      var n = document.createElement("div");
+      n.className = "cd-now metal"; n.textContent = nowTxt;
+      seg.insertBefore(n, seg.firstChild);
+    }
+    var hl = document.querySelector(".hd-cd-l"); if (hl) hl.hidden = true;
+  }
   function tick() {
     var now = Date.now();
-    put("hubCd", Math.max(0, Math.floor((tDoom - now) / 864e5)));
     put("hubCdSW", Math.max(0, Math.floor((tSW - now) / 864e5)));
     put("cdSW", Math.max(0, Math.floor((tSW - now) / 864e5)));
     var diff = tDoom - now;
+    setDoomState(diff);
     var clock, days;
-    if (diff <= 0) { days = "JETZT"; clock = "IM KINO"; }
+    if (diff <= 0) { days = EN ? "NOW" : "JETZT"; clock = EN ? "IN THEATERS" : "IM KINO"; }
     else {
       var s = Math.floor(diff / 1000);
       days = Math.floor(s / 86400);
-      clock = String(Math.floor(s % 86400 / 3600)).padStart(2, "0") + " Std · " + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + " Min · " + String(s % 60).padStart(2, "0") + " Sek";
+      clock = String(Math.floor(s % 86400 / 3600)).padStart(2, "0") + (EN ? " hrs · " : " Std · ") + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + " Min · " + String(s % 60).padStart(2, "0") + (EN ? " sec" : " Sek");
     }
+    put("hubCd", days);
     put("cdDays", days); put("cdClock", clock); put("hubClock", clock);
     if (document.getElementById("cdD")) {
       var ss = Math.max(0, Math.floor(diff / 1000));
@@ -51,7 +75,7 @@
       put("cdM", String(Math.floor(ss % 3600 / 60)).padStart(2, "0"));
       put("cdS", String(ss % 60).padStart(2, "0"));
     }
-    put("promoCd", Math.max(0, Math.floor((tDoom - now) / 864e5)));
+    if (diff > 0) put("promoCd", Math.floor(diff / 864e5));
   }
   if ($("#cdDays") || $("#cdD") || $("#hubCd") || $("#promoCd")) { tick(); setInterval(tick, 1000); }
 
@@ -310,14 +334,19 @@
           .map(function (a2) { return { a: a2, off: offset, years: now.getFullYear() - +a2.d.slice(0, 4) }; });
       }
       var found = [];
-      for (var off = 0; off <= 3 && found.length < 3; off++) {
+      for (var off = 0; off <= 3 && found.length < 4; off++) {
         found = found.concat(hits(off));
         if (off > 0) found = found.concat(hits(-off));
       }
+      // Spalte auffüllen: die nächsten anstehenden Jahrestage der kommenden Wochen
+      for (var fut = 4; fut <= 45 && found.length < 4; fut++) found = found.concat(hits(fut));
       ann.innerHTML = found.length
-        ? found.slice(0, 3).map(function (h) {
-            var when = EN ? (h.off === 0 ? "Today" : h.off > 0 ? "In " + h.off + " day" + (h.off > 1 ? "s" : "") : (-h.off) + " day" + (h.off < -1 ? "s" : "") + " ago") : (h.off === 0 ? "Heute" : h.off > 0 ? "In " + h.off + " Tag" + (h.off > 1 ? "en" : "") : "Vor " + (-h.off) + " Tag" + (h.off < -1 ? "en" : ""));
-            return '<a class="anniv-row" href="' + h.a.u + '"><img src="' + h.a.i + '" alt="" loading="lazy"><div><b>' + when + (EN ? ", " + h.years + " years ago:</b> " : " vor " + h.years + " Jahren:</b> ") + h.a.t + " <span>(" + (EN ? "released " : "Kinostart ") + h.a.d.split("-").reverse().join(".") + ")</span></div></a>";
+        ? found.slice(0, 4).map(function (h) {
+            var n = Math.abs(h.off);
+            var when = EN
+              ? (h.off === 0 ? "Today" : h.off === 1 ? "Tomorrow" : h.off === -1 ? "Yesterday" : h.off > 0 ? "In " + n + " days" : n + " days ago")
+              : (h.off === 0 ? "Heute" : h.off === 1 ? "Morgen" : h.off === -1 ? "Gestern" : h.off > 0 ? "In " + n + " Tagen" : "Vor " + n + " Tagen");
+            return '<a class="anniv-row' + (h.off === 0 ? " is-today" : "") + '" href="' + h.a.u + '"><img src="' + h.a.i + '" alt="" loading="lazy"><div><b>' + when + " · " + h.years + (EN ? (h.years === 1 ? " year" : " years") : (h.years === 1 ? " Jahr" : " Jahre")) + "</b><em>" + h.a.t + "</em><span>" + (EN ? "Released " : "Kinostart ") + h.a.d.split("-").reverse().join(".") + "</span></div></a>";
           }).join("")
         : (EN ? '<p class="anniv-empty">No release anniversary this week — the multiverse is taking a break.</p>' : '<p class="anniv-empty">Diese Woche jährt sich kein Kinostart — das Multiversum macht Pause.</p>');
     }
@@ -517,7 +546,8 @@
     }, { threshold: 0 }).observe(hero);
     setInterval(function () {
       var s = Math.max(0, Math.floor((tDoom - Date.now()) / 1000));
-      $("#evStickyD").textContent = Math.floor(s / 86400) + " T · " +
+      if (!s) { $("#evStickyD").textContent = EN ? "In theaters now" : "Jetzt im Kino"; return; }
+      $("#evStickyD").textContent = Math.floor(s / 86400) + (EN ? " d · " : " T · ") +
         String(Math.floor(s % 86400 / 3600)).padStart(2, "0") + ":" +
         String(Math.floor(s % 3600 / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
     }, 1000);
@@ -624,7 +654,10 @@
   /* ---------- Generischer Tage-Countdown (Roadmap-Heroes) ---------- */
   $$("[data-days-until]").forEach(function (el) {
     var d = Math.ceil((new Date(el.getAttribute("data-days-until") + "T00:00:00") - Date.now()) / 864e5);
-    el.textContent = d > 0 ? d : "0";
+    if (d > 0) { el.textContent = d; return; }
+    el.textContent = EN ? "Now" : "Jetzt";
+    var lbl = el.parentNode.querySelector("[data-out]");
+    if (lbl) lbl.textContent = lbl.getAttribute("data-out");
   });
 
   /* ---------- Zitate: Suche ---------- */

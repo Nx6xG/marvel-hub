@@ -1,19 +1,12 @@
 {
- "fetched": "2026-08-15",
+ "fetched": "2026-12-02",
  "trending": [
-  "bnd",
   "doomsday",
-  "x97",
-  "vq"
+  "bnd",
+  "vq",
+  "x97"
  ],
  "upcoming": [
-  {
-   "t": "VisionQuest",
-   "d": "2026-10-14",
-   "id": "vq",
-   "img": "p/vq",
-   "tv": true
-  },
   {
    "t": "Avengers: Doomsday",
    "d": "2026-12-16",
@@ -29,7 +22,7 @@
    "tv": false
   },
   {
-   "t": "Untitled X-Men Film",
+   "t": "X-Men",
    "d": "2028-05-05",
    "id": null,
    "img": "u/1293690",
